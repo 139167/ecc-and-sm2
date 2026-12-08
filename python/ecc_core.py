@@ -224,38 +224,4 @@ if __name__ == '__main__':
     c = encrypt(Px, Py, Qx, Qy, priv_key, a, p, n)
     decrypt(c, priv_key, a, p)
 
-import concurrent.futures
-
-# 定义任务1
-def task1():
-    for i in range(5):
-        print("Task 1 - Step", i + 1)
-
-# 定义任务2
-def task2():
-    for i in range(3):
-        print("Task 2 - Step", i + 1)
-
-if __name__ == "__main__":
-    # 使用 ThreadPoolExecutor 创建线程池
-    with concurrent.futures.ThreadPoolExecutor() as executor:
-        # 提交任务1和任务2给线程池
-        future1 = executor.submit(task1)
-        future2 = executor.submit(task2)
-        # 获取任务1和任务2的结果
-        result1 = future1.result()
-        result2 = future2.result()
-        
-"""
-Task 1 - Step 1
-Task 1 - Step 2
-Task 1 - Step 3
-Task 1 - Step 4
-Task 1 - Step 5
-Task 2 - Step 1
-Task 2 - Step 2
-Task 2 - Step 3
-"""
-#turn it into a multitasking one
-
 

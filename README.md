@@ -34,9 +34,8 @@ mvn compile exec:java
 
 | 文件 | 内容 |
 |---|---|
-| `cipolla_basic.py` | Cipolla 算法求模平方根的第一版 |
-| `cipolla.py` | Cipolla 算法（Legendre 符号 + 二次扩域），ECC 求点坐标要从 x 反解 y，这步绕不开 |
-| `ecc_core.py` | 完整 ECC：求逆元、辗转相除、点加/倍点、求点阶、由 x 找 y |
+| `cipolla.py` | Cipolla 算法求模平方根（扩域快速幂实现，带自检） |
+| `ecc_core.py` | 完整 ECC：求逆元、辗转相除、点加/倍点、求点阶、由 x 找 y、加解密 |
 | `ecc_gui.py` | 上面这套运算的 tkinter 界面 |
 
 核心公式，都是教科书上那套：
@@ -53,11 +52,14 @@ y3 = k(x1 - x3) - y1  mod p
 ### 运行
 
 ```bash
-python python/ecc_gui.py        # 图形界面
-python python/ecc_core.py       # 命令行
+python python/cipolla.py     # 自检：6 组 (n, p) 验证根是否正确
+python python/ecc_core.py    # 命令行加/解密，会依次询问曲线参数 a、b、p 和明文
+python python/ecc_gui.py     # 图形界面
 ```
 
-纯标准库，不需要装任何依赖。
+**纯标准库，不需要装任何依赖。**
+
+`ecc_core.py` 是交互式的：会要你输入 `a`、`b`、`p`（素数）和待加密的字符，然后打印密文点对再解回明文。想快速验证算法，直接跑 `cipolla.py` 的自检就行。
 
 ---
 
@@ -65,6 +67,8 @@ python python/ecc_core.py       # 命令行
 
 - 这是一次学习性实现，**没有做侧信道防护**（求逆元的暴力枚举本身就是时间侧信道），不要用在任何真实场景。
 - 当初还想用 GMSSL 的 C 库做一版 C++ 实现，最后没走通，那个工程已经删掉了。真正的生产做法还是上面 `java/` 那种——用经过审计的库。
+- `cipolla.py` 重写过一次：原版用"逐次平方找根"的写法，`r = i` 直接取了内层 for 的循环变量，在某些 `a` 上会死循环不返回。现在改成扩域快速幂 $(a+\sqrt{t})^{(p+1)/2}$，并加了自检。
+- 原来还有一个 `cipolla_basic.py`，用 `isinstance(np.sqrt(...), int)` 判断完全平方——`np.sqrt` 返回的是 `float`，这个判断恒为 `False`，所以它永远输出 `None`，已删除。
 
 ## 许可证
 
