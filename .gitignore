@@ -1,0 +1,25 @@
+# Java
+target/
+*.class
+*.jar
+!maven-wrapper.jar
+bin/
+*.iml
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# IDE / 构建缓存
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.ipch
+
+# 系统
+.DS_Store
+Thumbs.db
